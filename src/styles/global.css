@@ -20,9 +20,6 @@
   --step-1: clamp(1.2rem, 1.06rem + 0.55vw, 1.5rem);
   --step-2: clamp(1.5rem, 1.26rem + 1vw, 2.1rem);
   --step-3: clamp(2rem, 1.4rem + 2.3vw, 3.6rem);
-  --font-body: 'Space Grotesk', sans-serif;
-  --font-display: 'Orbitron', monospace;
-  --font-mono: 'Space Mono', monospace;
 }
 
 html[data-theme='light'] {
@@ -167,6 +164,23 @@ main {
   color: var(--muted);
   font-size: var(--step-0);
   max-width: 66ch;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.section-actions {
+  margin-top: 1.25rem;
+}
+
+.section-actions .button {
+  display: inline-flex;
 }
 
 .hero {
@@ -336,7 +350,7 @@ html[data-theme='light'] .tldr-strip li {
   padding: 0.35rem 0.65rem;
   border-radius: var(--radius-pill);
   text-decoration: none;
-  font: 600 var(--step--1) var(--font-mono);
+  font: 700 var(--step--1) var(--font-mono);
   color: var(--muted);
   border: 1px solid transparent;
 }
@@ -524,7 +538,7 @@ html[data-theme='light'] .tldr-strip li {
 
 .career-meta {
   margin-top: 0.25rem;
-  font: 600 var(--step--1) var(--font-mono);
+  font: 700 var(--step--1) var(--font-mono);
   color: var(--muted);
 }
 
@@ -581,150 +595,6 @@ html[data-theme='light'] .tldr-strip li {
   appearance: none;
   width: 100%;
   cursor: pointer;
-}
-
-footer {
-  width: var(--container);
-  margin: 0 auto 2.4rem;
-  padding: 1.2rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface) 96%, transparent);
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 0.8rem;
-}
-
-.footer-widget,
-.poster-credit {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 0.7rem;
-  background: color-mix(in srgb, var(--surface-strong) 87%, transparent);
-}
-
-.footer-widget {
-  display: block;
-  overflow: hidden;
-  transition:
-    transform 180ms ease,
-    box-shadow 180ms ease;
-}
-
-.footer-widget:hover,
-.footer-widget:focus-within,
-.footer-widget[open] {
-  transform: translateY(-2px);
-  box-shadow: 0 14px 28px rgba(5, 12, 30, 0.28);
-}
-
-.footer-widget summary {
-  list-style: none;
-  cursor: pointer;
-  display: grid;
-  gap: 0.65rem;
-  position: relative;
-}
-
-.footer-widget summary::-webkit-details-marker {
-  display: none;
-}
-
-.footer-summary-copy {
-  display: grid;
-  gap: 0.28rem;
-}
-
-.footer-expand-hint {
-  margin-top: 0.4rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--line);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  width: 100%;
-  font: 700 0.72rem var(--font-mono);
-  color: var(--accent-2);
-}
-
-.footer-expand-hint::before {
-  content: '+';
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid color-mix(in srgb, var(--accent-2) 70%, transparent);
-  border-radius: 50%;
-  display: inline-grid;
-  place-items: center;
-  font-size: 0.72rem;
-  line-height: 1;
-}
-
-.footer-widget[open] .footer-expand-hint::before {
-  content: '-';
-}
-
-.footer-extra {
-  margin-top: 0.5rem;
-  padding-top: 0.65rem;
-  display: grid;
-  gap: 0.6rem;
-}
-
-.footer-static-link {
-  margin-top: 0.3rem;
-}
-
-.footer-static-link a,
-.footer-extra a {
-  color: var(--link-cta);
-  text-decoration: none;
-  font: 700 0.78rem var(--font-mono);
-}
-
-.footer-widget img {
-  border-radius: calc(var(--radius) - 0.25rem);
-  border: 1px solid var(--line);
-  width: 100%;
-  aspect-ratio: 16 / 15;
-  object-fit: cover;
-}
-
-.poster-credit img {
-  border-radius: calc(var(--radius) - 0.25rem);
-  border: 1px solid var(--line);
-  width: 100%;
-  aspect-ratio: 16 / 15;
-  object-fit: cover;
-}
-
-.footer-widget p,
-.poster-credit p {
-  color: var(--muted);
-  font-size: var(--step--1);
-}
-
-.poster-credit-art {
-  padding: 1rem;
-  display: grid;
-  align-content: stretch;
-}
-
-.poster-credit-art img {
-  width: min(238px, 100%);
-  height: auto;
-  margin: 0 auto;
-  aspect-ratio: auto;
-  object-fit: contain;
-}
-
-.footer-note {
-  margin-top: 0.95rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: var(--step--1);
 }
 
 .skip-link {

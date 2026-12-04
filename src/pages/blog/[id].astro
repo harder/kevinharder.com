@@ -1,0 +1,124 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import { formatPostDate, getPublishedPosts } from '../../content/blog';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post }
+  }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props;
+const { title, summary, published, cover } = post.data;
+const { Content } = await render(post);
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  ogImage={cover?.image.src}
+  articlePublished={published}
+>
+  <article class="section blog-post">
+    <a class="blog-back" href="/blog/">
+      ← All posts
+    </a>
+    <header class="section-header">
+      <time datetime={published}>{formatPostDate(published)}</time>
+      <h1>{title}</h1>
+      <p class="section-intro">{summary}</p>
+    </header>
+    <div class="blog-prose">
+      {cover && (
+        <Image
+          src={cover.image}
+          alt={cover.alt}
+          width={Math.min(cover.image.width, 880)}
+          layout="constrained"
+        />
+      )}
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-back {
+    display: inline-block;
+    margin-bottom: 1.15rem;
+    font: 700 var(--step--1) var(--font-mono);
+  }
+
+  .blog-post time {
+    color: var(--accent-2);
+    font: 700 var(--step--1) var(--font-mono);
+  }
+
+  .blog-post h1 {
+    max-width: 24ch;
+    overflow-wrap: anywhere;
+  }
+
+  .blog-prose {
+    display: grid;
+    gap: 1rem;
+    max-width: 72ch;
+    overflow-wrap: anywhere;
+  }
+
+  .blog-prose :global(h2) {
+    margin-top: 1rem;
+  }
+
+  .blog-prose :global(ul),
+  .blog-prose :global(ol) {
+    margin-block: 0;
+    padding-inline-start: 1.4rem;
+  }
+
+  .blog-prose :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+  }
+
+  .blog-prose :global(.site-history-snapshots) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    align-items: start;
+    gap: 1rem;
+  }
+
+  .blog-prose :global(.site-history-snapshot) {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 35rem;
+    margin: 0.25rem 0 0.55rem;
+  }
+
+  .blog-prose :global(.site-history-snapshot img) {
+    width: 100%;
+    border: 1px solid var(--line);
+  }
+
+  .blog-prose :global(.site-history-snapshot figcaption) {
+    color: var(--muted);
+    font-size: var(--step--1);
+  }
+
+  .blog-prose :global(pre) {
+    min-width: 0;
+    overflow-x: auto;
+    margin: 0;
+    padding: 0.9rem;
+    border-radius: 0.6rem;
+  }
+</style>

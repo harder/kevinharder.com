@@ -1,0 +1,70 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate } from '../content/blog';
+
+interface Props {
+  posts: CollectionEntry<'blog'>[];
+  heading: 'h2' | 'h3';
+}
+
+const { posts, heading: Heading } = Astro.props;
+---
+
+<ul class="post-list">
+  {posts.map(({ id, data }) => (
+    <li>
+      <a class="post-preview" href={`/blog/${id}/`}>
+        <time datetime={data.published}>{formatPostDate(data.published)}</time>
+        <Heading>{data.title}</Heading>
+        <p>{data.summary}</p>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .post-list {
+    display: grid;
+    gap: 0.8rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .post-preview {
+    display: grid;
+    gap: 0.4rem;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .post-preview:hover,
+  .post-preview:focus-visible {
+    border-color: var(--accent-2);
+  }
+
+  .post-preview:focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 3px;
+  }
+
+  .post-preview time {
+    color: var(--accent-2);
+    font: 700 var(--step--1) var(--font-mono);
+  }
+
+  .post-preview :is(h2, h3) {
+    font-size: var(--step-1);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+
+  .post-preview p {
+    color: var(--muted);
+    line-height: 1.55;
+  }
+</style>

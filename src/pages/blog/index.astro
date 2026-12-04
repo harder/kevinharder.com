@@ -1,0 +1,41 @@
+---
+import PostList from '../../components/PostList.astro';
+import { blogDescription, getPublishedPosts } from '../../content/blog';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = await getPublishedPosts();
+---
+
+<BaseLayout title="Blog" description={blogDescription}>
+  <section class="section" aria-labelledby="blog-heading">
+    <header class="section-header blog-header">
+      <div class="blog-intro">
+        <h1 id="blog-heading">Blog</h1>
+        <p class="section-intro">{blogDescription}</p>
+      </div>
+      <a class="button button-ghost" href="/rss.xml">
+        RSS feed
+      </a>
+    </header>
+    {posts.length ? (
+      <PostList posts={posts} heading="h2" />
+    ) : (
+      <p>There are no posts yet.</p>
+    )}
+  </section>
+</BaseLayout>
+
+<style>
+  .blog-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem 1.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .blog-intro {
+    display: grid;
+    gap: 0.6rem;
+  }
+</style>

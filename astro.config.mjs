@@ -27,7 +27,7 @@ export default defineConfig({
       name: 'Space Mono',
       cssVariable: '--font-mono',
       provider: fontProviders.google(),
-      weights: [400, 700],
+      weights: [700],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['monospace']

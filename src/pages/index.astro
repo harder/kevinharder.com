@@ -12,7 +12,15 @@ import Section from '../components/Section.astro';
 import Family from '../components/Family.astro';
 import CareerTimeline from '../components/CareerTimeline.astro';
 import Connect from '../components/Connect.astro';
-import Footer from '../components/Footer.astro';
+import PostList from '../components/PostList.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getPublishedPosts } from '../content/blog';
+import { getProjects } from '../content/projects';
+
+const featuredProjects = (await getProjects()).filter(
+  (project) => project.data.featured
+);
+const latestPosts = (await getPublishedPosts()).slice(0, 3);
 ---
 
 <BaseLayout
@@ -21,7 +29,41 @@ import Footer from '../components/Footer.astro';
 >
   <Hero />
 
-<Section
+  <Section
+    id="connect"
+    title="Connect"
+    intro="Howdy! Find me on social, or copy my email in one click."
+  >
+    <Connect />
+  </Section>
+
+  <Section id="projects" title="Featured projects">
+    <ul class="project-grid">
+      {
+        featuredProjects.map((project) => (
+          <li>
+            <ProjectCard project={project} heading="h3" />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="section-actions">
+      <a class="button button-ghost" href="/projects/">View all projects →</a>
+    </p>
+  </Section>
+
+  {
+    latestPosts.length > 0 && (
+      <Section id="writing" title="Latest from the blog">
+        <PostList posts={latestPosts} heading="h3" />
+        <p class="section-actions">
+          <a class="button button-ghost" href="/blog/">View all posts →</a>
+        </p>
+      </Section>
+    )
+  }
+
+  <Section
     id="odyssey"
     title="My Odyssey"
     intro="Greetings, Fellow Explorer! I’m a software engineer and space nerd based in Austin, driven by a curiosity about how things work—from the scale of the universe to the architecture of an application."
@@ -64,14 +106,14 @@ import Footer from '../components/Footer.astro';
         <article class="odyssey-card">
           <h3>Open Web and Technology</h3>
           <p>
-            I’ve hosted my own corner of the web at <a href="https://kevinharder.com" rel="self">KevinHarder.com</a> 
+            I’ve hosted my own corner of the web at <a href="/blog/kevinharder-com-from-html-to-astro/">KevinHarder.com</a>{' '}
             for over 20 years. I'm an advocate for evolving the internet from isolated islands and gated social platforms into a more interconnected, open frontier. I'm having a blast exploring agentic AI; it's enabling me to accomplish many projects I've had on the to-do list for a long time.
           </p>
         </article>
         <article class="odyssey-card">
           <h3>Personal Side Quests</h3>
           <p>
-            Beyond my main role, I enjoy contributing to open-source projects and run <a href="https://harder.dev">Harder Labs</a> 
+            Beyond my main role, I enjoy contributing to open-source projects and run <a href="https://harder.dev">Harder Labs</a>{' '}
             as a venture labatory for experimental projects. I also enjoy giving back 
             to the local community through <a href="https://austinpuzzles.com" target="_blank">AustinPuzzles.com</a>, 
             a free puzzle exchange.
@@ -79,14 +121,6 @@ import Footer from '../components/Footer.astro';
         </article>
       </div>
     </div>
-  </Section>
-
-  <Section
-    id="connect"
-    title="Connect"
-    intro="Howdy! Find me on social, or copy my email in one click."
-  >
-    <Connect />
   </Section>
 
   <Section
@@ -104,6 +138,4 @@ import Footer from '../components/Footer.astro';
   >
     <Family />
   </Section>
-
-  <Footer slot="after-main" />
 </BaseLayout>

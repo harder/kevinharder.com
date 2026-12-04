@@ -1,0 +1,25 @@
+---
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../content/projects';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = await getProjects();
+const description =
+  'Software I build, open-source projects I contribute to, and work I care about.';
+---
+
+<BaseLayout title="Projects" description={description}>
+  <section class="section" aria-labelledby="projects-heading">
+    <header class="section-header">
+      <h1 id="projects-heading">Projects</h1>
+      <p class="section-intro">{description}</p>
+    </header>
+    <ul class="project-grid">
+      {projects.map((project) => (
+        <li>
+          <ProjectCard project={project} heading="h2" />
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

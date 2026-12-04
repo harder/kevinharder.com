@@ -1,23 +1,29 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { kevinProfileImage } from '../assets/images';
+import Footer from '../components/Footer.astro';
 import { profile } from '../content/profile';
-import { sections } from '../content/sections';
+import { sections, sitePages } from '../content/sections';
 
 interface Props {
   title?: string;
   description?: string;
   canonical?: string;
   ogImage?: string;
+  articlePublished?: string;
 }
 
-const { title, description, canonical, ogImage } = Astro.props;
+const { title, description, canonical, ogImage, articlePublished } = Astro.props;
 
 const pageTitle = title ? `${profile.name} | ${title}` : profile.name;
 const metaDescription = description ?? profile.description;
 const site = Astro.site ?? new URL('https://kevinharder.com');
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, site).toString();
 const socialImage = new URL(ogImage ?? kevinProfileImage.src, site).toString();
+const { pathname } = Astro.url;
+const isHome = pathname === '/';
+const sectionPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
 
 const personSchema = {
   '@context': 'https://schema.org',
@@ -46,8 +52,25 @@ const personSchema = {
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${profile.name} | Blog`}
+      href="/rss.xml"
+    />
+    <Font cssVariable="--font-body" />
+    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-mono" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={articlePublished ? 'article' : 'website'} />
+    {
+      articlePublished && (
+        <meta
+          property="article:published_time"
+          content={new Date(articlePublished).toISOString()}
+        />
+      )
+    }
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonicalUrl} />
@@ -112,17 +135,42 @@ const personSchema = {
 
     <header class="site-header">
       <div class="nav-shell">
-        <a href="#home" class="wordmark">Kevin Harder</a>
+        <a href={isHome ? '#home' : '/'} class="wordmark">Kevin Harder</a>
         <nav aria-label="Primary">
           <ul class="site-nav">
+            <li>
+              <a
+                href={isHome ? '#home' : '/'}
+                data-nav-link={isHome ? '' : undefined}
+              >Home</a>
+            </li>
             {
-              sections.map((section) => (
-                <li>
-                  <a href={`#${section.id}`} data-nav-link>
-                    {section.label}
-                  </a>
-                </li>
-              ))
+              sitePages.map(({ href, label }) => {
+                const isActive = sectionPath.startsWith(href);
+                const isCurrentPage = href === sectionPath;
+
+                return (
+                  <li>
+                    <a
+                      href={href}
+                      class:list={{ 'is-active': isActive }}
+                      aria-current={isCurrentPage ? 'page' : isActive || undefined}
+                    >
+                      {label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+            {
+              isHome &&
+                sections.map((section) => (
+                  <li>
+                    <a href={`#${section.id}`} data-nav-link>
+                      {section.label}
+                    </a>
+                  </li>
+                ))
             }
           </ul>
         </nav>
@@ -140,7 +188,7 @@ const personSchema = {
       <slot />
     </main>
 
-    <slot name="after-main" />
+    <Footer showArtwork={isHome} />
 
     <div id="site-toast" role="status" aria-live="polite"></div>
 
